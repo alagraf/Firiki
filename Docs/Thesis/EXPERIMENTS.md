@@ -623,3 +623,42 @@ Request 5 (hiring for urgent needs) is answered from other articles in every run
     library answers it. The question is in no question set; not investigated further here.
 - **Outcome:** E22–E24 verified in the suite and the Mac app. The smoke test now works and is
   honest, and it found the refusal above.
+
+## E26. Questions over several documents: demo check in the Mac app (2026-12-02)
+
+- **Why:** the owner could not find a demo question for multi-document Q&A. No code changed.
+- **Build:** the owner's running Mac app, built 14 Nov 11:34, so **without** the app changes from
+  `bbbaed29` to `78c148f4` (E14–E24). Library "1 · Multi-document Q&A": Laws 5239/2025, 5278/2026,
+  5316/2026 and decision 8934/2026 (2,129 passages; no Labour Code). All in one chat.
+- **From the saved runs:** the three "which version applies" questions (30, 31, 32), which need the
+  Labour Code and the amending law together, failed in all 26 recorded attempts (12, 2 and 12).
+
+| Question | Time | Result |
+|---|---|---|
+| «Ποιος είναι ο νέος κατώτατος μισθός και τι προβλέπεται για την ίση αμοιβή ανδρών και γυναικών;» (asked by the owner) | 17.7 s | Refused |
+| Library question 20 (minimum wage) | 14.6 s | Right: 920 € |
+| Library question 14 (pay-gap reporting) | 15.0 s | Key fact right (100 employees); the end of the answer is garbled |
+| «Ποιος είναι ο νομοθετημένος κατώτατος μισθός από 1η Απριλίου 2026 και μετά από πόσες ημέρες αδικαιολόγητης αποχής θεωρείται ότι ο εργαζόμενος αποχώρησε οικειοθελώς;» | 19.1 s, 18.3 s | Both facts right, twice (920 €; over 3 + 2 working days); calls the daily wage 41,09 € a «μισθός» |
+| The same with «των υπαλλήλων» and «συνεχόμενες εργάσιμες ημέρες» | 18.7 s | Both facts right, no 41,09 € slip; asked once |
+| Questions 20 and 14 joined with «και» | 20.1 s | 920 € right; second half wrong («100 λίρες Αγγλίας») |
+
+- **Outcome:** two precise facts from two documents can be answered together; a broad second half
+  was refused or garbled. Single attempts except where noted; not repeated on the current build.
+
+### E26, second part: the demo questions on the current build (2026-12-02)
+
+- **Build:** Mac app rebuilt from `f1476e89` (`** BUILD SUCCEEDED **`), includes E14–E24. Same
+  libraries as above, no re-import. Read against the Gazette text of Laws 5239 and 5278.
+
+| Question (library) | Runs | Result |
+|---|---|---|
+| Minimum wage of «υπαλλήλων» + days of unjustified absence (1) | 2 | Both facts right, twice, same wording; the 41,09 € daily wage is called a «μισθός» both times (not in the one run on the old build) |
+| «Συνόψισε το ν. 5278/2026» (2: `n_5278_2026_excerpt-2.pdf`, 25 passages) | 1 | Only Articles 7 and 8; opening sentence garbled |
+| «Συνόψισε το ν. 5278/2026» (1: whole law, 202 passages) | 1 | Under 2 minutes; Articles 2–6, 8–12, 14. Article 3 wrongly joins two alternatives (70% of the sector's workers **or** the 5 largest employers). Leftovers: «LABOR II», «CPC's» |
+| «Θέλω γνωμοδότηση: ο εργοδότης ζητά από εργαζόμενο να κάνει τέσσερις ώρες υπερωρία την ημέρα. Επιτρέπεται, πώς αμείβεται και μπορεί ο εργαζόμενος να αρνηθεί;» (3: excerpts) | 2 | Same text twice: allowed (4 h a day, 150 h a year), +40%, may refuse. Wrong citation: «άρθρο 12 του ν. 5239/2025» for refusing; the text means Article 12 of the Labour Code. The old build's conclusion did not say "allowed" or cover refusing |
+| «Ποιο υπόδειγμα σύμβασης ταιριάζει για υπάλληλο που θα εργάζεται τέσσερις ώρες την ημέρα από το σπίτι του;» (4) | 1 | Telework template; its working-time clause says «Πλήρης απασχόληση», which doesn't fit 4 hours a day |
+| «Ποιο υπόδειγμα σύμβασης ταιριάζει για τηλεργασία;» (4) | 1 | Telework template, Articles 73, 130–134 |
+
+- **Outcome:** all four features answer on the current build; no code changed. Open: an amended
+  article's internal cross-reference («όπως προβλέπεται στο άρθρο 12») is attributed to the amending
+  law instead of the Code.
